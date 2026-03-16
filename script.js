@@ -2,39 +2,66 @@ let canvas = document.getElementById("gameCanvas");
 let ctx = canvas.getContext("2d");
 
 let mouseDown = false;
- 
-let rows = 10;
-let cols = 10;
 
-let gridSize = rows * cols;
+let rowsInput = document.getElementById("rows");
+let colsInput = document.getElementById("columns");
+let updateGridBtn = document.getElementById("update-grid");
+let resetBtn = document.getElementById('reset');
+
+
+let rows = 20;
+let cols = 20;
 
 let gameGrid = [];
 let newGrid = [];
 
-for (let i = 0; i < rows; i++) {
-    gameGrid[i] = [];
-    for (let j = 0; j < cols; j++) {
-        gameGrid[i][j] = 0;
-    }
-}
-
-for (let i = 0; i < rows; i++) {
-    newGrid[i] = [];
-    for (let j = 0; j < cols; j++) {
-        newGrid[i][j] = 0;
-    }
-}
-
 let cellSize = 20;
+
+document.addEventListener("DOMContentLoaded", initiateGrid());
+
+resetBtn.addEventListener("click",() => {
+    initiateGrid();
+    clearInterval(intervalId);
+});
+
+updateGridBtn.addEventListener("click", () => {
+    rows = parseInt(rowsInput.value);
+    cols = parseInt(colsInput.value);
+    initiateGrid();
+})
+
+
+function initiateGrid() {
+
+    canvas.width = rows * cellSize;
+    canvas.height = cols * cellSize;
+
+    for (let i = 0; i < rows; i++) {
+        gameGrid[i] = [];
+        for (let j = 0; j < cols; j++) {
+            gameGrid[i][j] = 0;
+        }
+    }
+
+    for (let i = 0; i < rows; i++) {
+        newGrid[i] = [];
+        for (let j = 0; j < cols; j++) {
+            newGrid[i][j] = 0;
+        }
+    }
+    drawGrid();
+}
+
+
 
 
 function drawGrid() {
     for (let i = 0; i < rows; i++) {
         for (let j = 0; j < cols; j++) {
-           ctx.fillStyle = gameGrid[i][j] === 1 ? "yellow" : "white";
+           ctx.fillStyle = gameGrid[i][j] === 1 ? "#4caf50" : "#2c2c2c";
            ctx.fillRect(i * cellSize, j * cellSize, cellSize, cellSize);
 
-           ctx,strokeStyle = "black";
+           ctx.strokeStyle = "#666666";
            ctx.lineWidth = 1;
            ctx.strokeRect(i * cellSize, j * cellSize, cellSize, cellSize);
 
@@ -60,8 +87,6 @@ canvas.addEventListener("click", (e) => {
     let col = Math.floor(x / cellSize);
     let row = Math.floor(y / cellSize);
     gameGrid[col][row] = 1;
-    console.log(col);
-    console.log(row);
     drawGrid();
 })
 
@@ -132,7 +157,7 @@ startBtn.addEventListener("click", () => {
     intervalId = setInterval(() => {
         updateGrid();
         drawGrid();
-    }, 1000);
+    }, 600);
 })
 
 let stopBtn = document.getElementById("stop");
@@ -140,5 +165,3 @@ let stopBtn = document.getElementById("stop");
 stopBtn.addEventListener("click", () => {
     clearInterval(intervalId);
 })
-
-drawGrid();

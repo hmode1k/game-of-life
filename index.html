@@ -8,12 +8,23 @@
     <title>Game Of Life</title>
 </head>
 <body>
-    <div class="btns">
-        <button id="start" >start</button>
+    <div class="header">
         <h1>Game Of Life</h1>
-        <button id="stop">stop</button>
+        <div class="flex inputs">
+            <label for="rows">Rows: <input type="number" id="rows" value="20"></label>
+            <label for="columns">Columns: <input type="number" id="columns" value="20"></label>
+        </div>
+        <div class="flex btns">
+            <button id="update-grid">Update Grid</button>    
+            <button id="reset">Reset</button>
+        </div>
+        <div class="flex btns">
+            <button id="start">Start</button>
+            <button id="stop">Stop</button>
+        </div>
+
     </div>
-    <canvas id="gameCanvas" width="500" height="500">
+    <canvas id="gameCanvas" width="400" height="600">
 
     </canvas>
 </body>
